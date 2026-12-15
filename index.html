@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insitu · بياناتك تتدرّب في مكانها</title>
+<meta name="description" content="نظّف بياناتك ودرّب نموذجك داخل متصفحك. لا شيء يغادر جهازك.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><bdi>insitu</bdi></a>
+    <nav id="site-nav" class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#steps">كيف يعمل</a>
+      <a href="#features">المزايا</a>
+      <a href="#compare">المقارنة</a>
+      <a href="#verify">تحقّق بنفسك</a>
+      <a href="notes.html">الملاحظات</a>
+    </nav>
+    <div class="end">
+      <button class="btn btn-secondary menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+      <a class="btn btn-primary" href="https://insitu-web-tawny.vercel.app/">افتح التطبيق</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">مفتوح المصدر · يعمل كله داخل المتصفح</p>
+      <h1>بياناتك تتدرّب في مكانها</h1>
+      <p class="lead"><bdi>Insitu</bdi> ينظّف ملف بياناتك ويدرّب عليه نماذج تعلّم الآلة بلا كتابة كود. ملفك لا يُرفع إلى أي خادم، لأنه لا يوجد خادم أصلًا.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://insitu-web-tawny.vercel.app/">ابدأ بملف <bdi>CSV</bdi></a>
+        <a class="btn btn-secondary" href="https://insitu-web-tawny.vercel.app/images">درّب نموذجًا للصور</a>
+      </div>
+      <p class="reassure">لا تسجيل ولا تثبيت.</p>
+      <figure class="shot">
+        <div class="frame">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/tool-ready-mobile.png">
+            <img src="assets/tool-ready.png" width="1440" height="900" alt="شاشة Insitu بعد جهوز المحرّك: سحب ملف CSV، وبيانات جاهزة لركّاب تايتانيك وأسعار المنازل، وعداد الطلبات إلى مواقع أخرى.">
+          </picture>
+        </div>
+        <figcaption>الأداة بعد جهوز المحرّك. يُحمَّل مرة واحدة ثم يعمل كل شيء على جهازك. في الأسفل بيانات جاهزة: ركّاب تايتانيك <bdi dir="ltr">891 × 12</bdi>، وأسعار المنازل <bdi dir="ltr">20,640 × 10</bdi>. العدّاد يقرأ طلبات الصفحة إلى مواقع أخرى، والمتوقع صفر.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>ما لا يحدث، وما يحدث</h2>
+        <p>الملف يبقى حيث فتحته. هذه بنود الشرح الأصلي، بلا زيادة.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h3>ما لا يجري</h3>
+          <ul class="plain">
+            <li>رفع الملف إلى خادم</li>
+            <li>إنشاء حساب</li>
+            <li>كتابة كود</li>
+          </ul>
+        </div>
+        <div>
+          <h3>ما يجري في المتصفح</h3>
+          <ul class="plain">
+            <li>ملفك يبقى في متصفحك</li>
+            <li>سجلّ بكل تغيير</li>
+            <li>نموذج تملكه</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>أربع خطوات، وسجلّ واحد</h2>
+        <p>من ملف خام إلى نموذج تملكه. كل خطوة تترك أثرًا في السجلّ، كما يترك كل تعديل أثرًا في تاريخ الكود. أسطر السجلّ تحت الخطوات منقولة من الشرح الأصلي لتبيّن شكل الأثر، وليست نتيجة تدريب أُجري في هذا العرض.</p>
+      </div>
+      <div class="process">
+        <div>
+          <b>1</b>
+          <strong>الاستيراد</strong>
+          <p>تفتح ملف <bdi>CSV</bdi> من جهازك. يُقرأ داخل المتصفح فترى الأعمدة وأنواعها وعدد الخانات الفارغة وأول الصفوف.</p>
+          <p class="log"><bdi dir="ltr">a3f9c1 + customers.csv</bdi></p>
+        </div>
+        <div>
+          <b>2</b>
+          <strong>التنظيف</strong>
+          <p>تزيل الصفوف المكرّرة، تملأ الخانات الفارغة، تستبعد أعمدة. كل خطوة تُسجَّل برقم قصير، ويمكن التراجع عن آخر خطوة.</p>
+          <p class="log"><bdi dir="ltr">7b2e04 ~ 2</bdi></p>
+        </div>
+        <div>
+          <b>3</b>
+          <strong>التدريب</strong>
+          <p>تختار العمود الذي تريد توقّعه. خط أساس ونموذج خطّي وغابة عشوائية تتدرّب في جدول مقارنة واحد، مع معاينة حيّة.</p>
+          <p class="log"><bdi dir="ltr">c81d5a 0.88</bdi></p>
+        </div>
+        <div>
+          <b>4</b>
+          <strong>التصدير</strong>
+          <p>تنزّل النموذج، وكود <bdi>Python</bdi> يعيد خطوات التنظيف نفسها، والبيانات النظيفة. كلها تعمل بدون المنصّة.</p>
+          <p class="log"><bdi dir="ltr">e40b77 + model.pkl</bdi></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>الملف يُقرأ قبل التدريب</h2>
+        <p>هذه خطوة البيانات لملف <bdi>titanic.csv</bdi> الجاهز داخل الأداة: <bdi dir="ltr">891</bdi> صفًا و<bdi>12</bdi> عمودًا. ترى الأنواع والخانات الفارغة وأول الصفوف، والهدف لم يُختَر بعد.</p>
+      </div>
+      <figure class="shot">
+        <div class="frame">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/tool-table-mobile.png">
+            <img src="assets/tool-table.png" width="1440" height="900" alt="جدول titanic.csv في Insitu: 891 صفًا و12 عمودًا، مع نوع كل عمود وعدد الخانات الفارغة وأول صفوف الركّاب.">
+          </picture>
+        </div>
+        <figcaption>البيانات الجاهزة «ركّاب تايتانيك» كما تظهر في المتصفح. السؤال على بطاقة الفتح: من نجا من الركّاب؟</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap media-split">
+      <div>
+        <h2>صور من الكاميرا أو من الملفات</h2>
+        <p>سمِّ كل فئة، وأضف لها صورًا، ثم درّب النموذج ليفرّق بينها. أضف صورتين على الأقل إلى فئتين لتبدأ.</p>
+        <p>قبل إضافة الصور يُحمَّل نموذج قراءة الصور مرة واحدة من الموقع نفسه، حجمه <bdi dir="ltr">22.7 MB</bdi>، ويبقى على جهازك. صورك لا تُرسَل إلى أي مكان.</p>
+        <a class="link" href="https://insitu-web-tawny.vercel.app/images">وضع الصور</a>
+      </div>
+      <figure class="shot">
+        <div class="frame">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/tool-images-mobile.png">
+            <img src="assets/tool-images.png" width="1440" height="900" alt="وضع الصور في Insitu قبل إضافة الصور: زر تحميل نموذج القراءة، وفئتان فارغتان، وأزرار الكاميرا ورفع الملفات.">
+          </picture>
+        </div>
+        <figcaption>وضع الصور قبل أن تُضاف أي صورة. النصيحة على الشاشة: نوّع الإضاءة والزاوية والخلفية.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>ما الذي يميّز الأداة</h2>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <h3>لا يوجد خادم</h3>
+          <p>التطبيق ملفات ثابتة فقط. لا مسار <bdi>API</bdi> ولا قاعدة بيانات، فلا مكان يُرفع إليه ملفك أصلًا.</p>
+        </div>
+        <div class="row">
+          <h3>بلا كود</h3>
+          <p>كل شيء بالنقر. وإن أردت الكود، يُكتب لك سكربت <bdi>Python</bdi> جاهز للتشغيل.</p>
+        </div>
+        <div class="row">
+          <h3>سجلّ مفتوح</h3>
+          <p>لا شيء يتغيّر في الخفاء. كل إضافة وحذف وتعديل يترك أثرًا يمكنك قراءته والتراجع عنه.</p>
+        </div>
+        <div class="row">
+          <h3>يعمل بلا إنترنت</h3>
+          <p>بعد أن تفتح الصفحة ويجهز المحرّك، اقطع الاتصال واستورد ونظّف ودرّب وصدّر.</p>
+        </div>
+        <div class="row">
+          <h3>جداول وصور</h3>
+          <p>ملفات <bdi>CSV</bdi>، أو صور من الكاميرا والملفات يفرّق بينها نموذج تدرّبه بضغطة زر.</p>
+        </div>
+        <div class="row">
+          <h3>مفتوح المصدر</h3>
+          <p>الكود كله منشور برخصة <bdi>Apache-2.0</bdi>، ونماذجك تخرج بصيغ قياسية تفتحها <bdi>scikit-learn</bdi>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>مقارنة مع الأدوات التي ترفع الملف</h2>
+      </div>
+      <div class="cmp">
+        <div class="cmp-row cmp-head">
+          <span></span>
+          <span>أدوات ترفع ملفك</span>
+          <span><bdi>Insitu</bdi></span>
+        </div>
+        <div class="cmp-row">
+          <span>ملفك</span>
+          <span><span class="cmp-label">أدوات ترفع ملفك</span>يُرفع إلى خادم الشركة</span>
+          <span><span class="cmp-label"><bdi>Insitu</bdi></span>يبقى في متصفحك</span>
+        </div>
+        <div class="cmp-row">
+          <span>الحساب</span>
+          <span><span class="cmp-label">أدوات ترفع ملفك</span>تسجيل وبريد وكلمة مرور</span>
+          <span><span class="cmp-label"><bdi>Insitu</bdi></span>لا حساب إطلاقًا</span>
+        </div>
+        <div class="cmp-row">
+          <span>خطوات التنظيف</span>
+          <span><span class="cmp-label">أدوات ترفع ملفك</span>تجري في الخفاء</span>
+          <span><span class="cmp-label"><bdi>Insitu</bdi></span>مسجَّلة وقابلة للتراجع</span>
+        </div>
+        <div class="cmp-row">
+          <span>النموذج</span>
+          <span><span class="cmp-label">أدوات ترفع ملفك</span>محبوس في المنصّة</span>
+          <span><span class="cmp-label"><bdi>Insitu</bdi></span>ملف تنزّله وتملكه</span>
+        </div>
+        <div class="cmp-row">
+          <span>بلا اتصال</span>
+          <span><span class="cmp-label">أدوات ترفع ملفك</span>يتوقف</span>
+          <span><span class="cmp-label"><bdi>Insitu</bdi></span>يستمر في العمل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>لا تحتاج أن تثق بكلامنا</h2>
+      </div>
+      <div class="checks">
+        <div class="check">
+          <b>1</b>
+          <div>
+            <h3>افصل الإنترنت</h3>
+            <p>بعد جهوز المحرّك اقطع الاتصال، ثم أكمل عملك كله.</p>
+          </div>
+        </div>
+        <div class="check">
+          <b>2</b>
+          <div>
+            <h3>راقب الشبكة</h3>
+            <p>افتح أدوات المطوّر (<bdi>F12</bdi>) ثم <bdi>Network</bdi>: لا طلب واحدًا عند فتح ملفك أو أثناء التدريب.</p>
+          </div>
+        </div>
+        <div class="check">
+          <b>3</b>
+          <div>
+            <h3>اقرأ العدّاد</h3>
+            <p>الشريط الجانبي يعرض عدد الطلبات إلى مواقع أخرى كما يقيسها المتصفح. المتوقع صفر. الأرقام يقرؤها المتصفح نفسه من سجلّ طلبات الصفحة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="wrap">
+      <div>
+        <h2>شاهده في <bdi>36</bdi> ثانية</h2>
+        <p>المقطع صامت ومرسوم بالكود، ويُحمَّل من الموقع الأصلي.</p>
+      </div>
+      <a class="link" href="https://insitu-web-tawny.vercel.app/about#film">شغّل المقطع</a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <div>
+        <h2>جرّبه على ملفك الآن</h2>
+        <p>لا تسجيل ولا تثبيت. افتح الصفحة، وافتح ملفك.</p>
+      </div>
+      <a class="btn btn-inverse" href="https://insitu-web-tawny.vercel.app/">افتح التطبيق</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong><bdi>insitu</bdi></strong>
+      <p>هذا عرض لإعادة تصميم الموقع، منفصل عن الأداة. الأزرار تفتح التطبيق على موقعه الأصلي.</p>
+      <p class="legal"><bdi>Apache-2.0</bdi> · <bdi>2026</bdi></p>
+    </div>
+    <nav aria-label="روابط">
+      <a href="https://insitu-web-tawny.vercel.app/">التطبيق</a>
+      <a href="https://insitu-web-tawny.vercel.app/images">الصور</a>
+      <a href="https://insitu-web-tawny.vercel.app/about">الشرح الأصلي</a>
+      <a href="notes.html">الملاحظات</a>
+    </nav>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
