@@ -2,6 +2,11 @@
 
 All notable changes to the Skill. Newest first.
 
+## InSitu redesign showcase (2026-12-15)
+
+- Added `examples/insitu-redesign/`: a static redesign showcase of the public InSitu site, published on GitHub Pages at <https://tegnh.github.io/skill_like_agent_tool_web/>.
+- Internal links use relative paths (`notes.html`, `./`, and relative asset URLs) so the pages work on GitHub Pages without clean URLs.
+
 ## Phase 4 — self-test fixes (2026-12-15)
 
 Changes made after building the three demo sites in `examples/` and reviewing their screenshots.

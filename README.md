@@ -15,7 +15,8 @@ Skill (حزمة تعليمات) يخلّي وكلاء الذكاء الاصطن�
   - `light-editorial.html`: فاتح وهادئ للمكاتب والشركات الخدمية.
   - `dark-product.html`: داكن لمنتجات SaaS وأدوات المطورين.
   - `arabic-services-rtl.html`: عربي RTL للشركات الخدمية.
-- `examples/`: ثلاثة مواقع تجريبية مبنية باستخدام الـ Skill، ومع كل واحد ملاحظات قبل/بعد.
+- `examples/`: مواقع تجريبية مبنية باستخدام الـ Skill، ومعها ملاحظات قبل/بعد.
+- عرض إعادة تصميم InSitu: <https://tegnh.github.io/skill_like_agent_tool_web/> (`examples/insitu-redesign/`).
 - `scripts/screenshot.py`: يلتقط لقطات كاملة للصفحة على الكمبيوتر (1440) والجوال (390).
 
 ### كيف تستخدمه؟
@@ -61,7 +62,8 @@ It is based on hands-on analysis of 11 websites (5 mandatory, 6 additional), inc
   - `light-editorial.html`: light and calm, for firms and service businesses.
   - `dark-product.html`: dark, for SaaS and developer tools.
   - `arabic-services-rtl.html`: Arabic RTL, for service companies.
-- `examples/`: three demo sites built with the Skill, each with before/after notes.
+- `examples/`: demo sites built with the Skill, each with before/after notes.
+- InSitu redesign showcase: <https://tegnh.github.io/skill_like_agent_tool_web/> (`examples/insitu-redesign/`).
 - `scripts/screenshot.py`: full-page screenshots at desktop (1440) and mobile (390).
 
 ### How to use it
