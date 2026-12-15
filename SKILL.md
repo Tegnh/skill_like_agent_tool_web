@@ -66,7 +66,7 @@ Give each section one idea. Vary layouts between sections.
 - Examples: [`references/copywriting-ar-en.md`](references/copywriting-ar-en.md).
 
 ### 5. Build
-- Start from the closest template, then change content, sections, and tokens as needed.
+- Start from the closest template for tokens and base styles, then make it fit this business: change the hero visual, section order, and content so the result is not a near-identical copy of the template.
 - Use CSS custom properties for colors, fonts, spacing, and radii.
 - Use logical properties (`margin-inline`, `padding-inline`, `inset-inline`) so RTL works.
 - Build product visuals with HTML/CSS (a dashboard, a form, a report excerpt) or inline SVG. Don't use emoji or stock decoration.
@@ -78,7 +78,10 @@ Arabic or bilingual pages:
 - `<html lang="ar" dir="rtl">` for Arabic. For bilingual sites, switch `lang` and `dir` together.
 - Arabic-capable font with fallbacks; `letter-spacing: normal`.
 - Wrap Latin product names and phrases in `<bdi>`. Example: `<bdi>Copilot Studio &amp; Microsoft Copilot</bdi>`.
-- One digit system; consistent riyal format ("ر.س" or "SAR" unless the symbol is verified to render).
+- One digit system everywhere: prices, dates, step numbers ("الخطوة 1"), durations, and the footer year.
+- Riyal format follows the page language: "1,500 ر.س" on Arabic pages, "SAR 1,500" on English pages. On bilingual sites, switch the currency text with the language; don't leave "ر.س" inside English text. Use the new symbol (U+20C1) only if it is verified to render.
+- Bilingual sites: keep both languages complete, including currency, title, and meta description. Give the header language toggle flex-shrink: 0 and white-space: nowrap, and on mobile hide or shorten the header CTA so the toggle label is not cut off or wrapped.
+- Scope mobile table rules to the table they belong to (use a class). A global rule that hides the second column can hide a useful column, such as status, in another table.
 - Details: [`references/arabic-rtl.md`](references/arabic-rtl.md).
 
 ### 6. Check: bans list, mobile, RTL
@@ -86,7 +89,7 @@ Take screenshots if you can:
 ```bash
 python scripts/screenshot.py path/to/index.html --out shots --slices
 ```
-Look at the desktop and mobile screenshots yourself and fix what you see.
+Look at the desktop and mobile screenshots yourself and fix what you see. Judge mobile from full-size crops or slices, not from a shrunken full-page image: in a thumbnail, stacked mobile layouts and alignment can look different from the real page, and real problems (wrapped buttons, cut-off labels) can be missed.
 
 Check against [`references/anti-patterns.md`](references/anti-patterns.md):
 - [ ] No emoji used as icons.
@@ -111,7 +114,8 @@ RTL and bilingual:
 - [ ] `dir` and `lang` correct.
 - [ ] Layout mirrored correctly; directional arrows mirrored, logos not.
 - [ ] Mixed Arabic/English renders in the right order, including "&" and brackets.
-- [ ] Digits and riyal consistent.
+- [ ] Digits and riyal consistent, including the currency language on bilingual sites.
+- [ ] Bilingual: toggle works, both languages complete, mobile header not cramped.
 
 ### 7. Deliver
 - Provide the file(s) and a short summary: direction chosen, sections, language, and assumptions.

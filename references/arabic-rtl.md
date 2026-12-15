@@ -90,6 +90,15 @@ Rules:
   3. Use an inline SVG of the symbol supplied by the brand (only if the user provides an approved asset).
 - Format: put the symbol or abbreviation next to the number, and isolate the whole price: `<bdi>1,500 ر.س</bdi>`. Keep the same order across the site.
 - Don't mix "ر.س", "SAR" and the symbol on the same page.
+- **Bilingual sites:** the currency follows the active language. Found in self-testing: an English view kept "ر.س", and because the bdi took RTL direction from the Arabic letters, it showed as "ر.س 99" with the abbreviation before the number. Fix: give each language its own text.
+
+```html
+<bdi><span data-lang="ar">99 ر.س</span><span data-lang="en">SAR 99</span></bdi>
+```
+
+## 7a. Bilingual header on mobile
+- The language toggle must stay on one line: flex-shrink: 0 on the toggle and white-space: nowrap on its buttons.
+- At 390px, a brand, a toggle, and a CTA can squeeze the toggle (in self-testing "English" was cut to "Eng") or wrap the CTA onto two lines. Hide the header CTA on mobile if the hero already has one.
 
 ## 8. Arabic copy notes
 - Write natural Arabic, not word-for-word translations.
@@ -106,4 +115,5 @@ Rules:
 - [ ] Latin names and phrases isolated with `<bdi>` or `dir="ltr"`
 - [ ] Directional icons mirrored, logos not mirrored
 - [ ] Riyal formatted consistently, with a fallback if the symbol may not render
+- [ ] Bilingual: currency, title, and toggle correct in both languages; mobile header not cramped
 - [ ] Mobile 390px: no horizontal overflow

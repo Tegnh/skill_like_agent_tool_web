@@ -30,6 +30,9 @@ Design company, business, and product websites that look like a real software or
 - One button shape and style system.
 - Never invent numbers, clients, logos, or testimonials.
 - Arabic: `<html lang="ar" dir="rtl">`, Arabic-capable fonts, normal letter-spacing, Latin names wrapped in `<bdi>`.
+- One digit system per site. Riyal follows the language: "ر.س" in Arabic, "SAR" in English, switched with the language on bilingual sites.
+- Templates are starting points; adapt hero, sections, and content to the business.
+- Check mobile from full-size screenshots or slices, not shrunken thumbnails.
 - Never copy logos, text, images, or signature elements from other sites.
 
 ## References

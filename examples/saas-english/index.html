@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay — Background jobs dashboard</title>
+<meta name="description" content="Dark product template for developer tools and SaaS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Dark product / developer-tool direction.
+     Measured references: t3 (bg #000, text #f5f5f5, muted #a3a3a3, borders white 8%, radius 8-12px),
+     linear (near-black surfaces, hairlines), raycast gray scale. */
+  :root {
+    --bg: #0a0b0d;
+    --surface: #111316;
+    --surface-2: #171a1e;
+    --text: #f2f3f5;
+    --muted: #9a9fa6;
+    --dim: #6b7078;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --accent: #346bf1;
+    --accent-hover: #457cfd;
+    --ok: #4cc38a;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --container: 1200px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  code, pre { font-family: var(--mono); }
+  .wrap { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: rgba(10, 11, 13, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+  .brand svg { width: 20px; height: 20px; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  nav a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 8px;
+         font: 500 14px/1 var(--sans); text-decoration: none; border: 1px solid transparent; transition: background-color .16s ease, border-color .16s ease; }
+  .btn-primary { background: var(--text); color: #0a0b0d; }
+  .btn-primary:hover { background: #ffffff; }
+  .btn-secondary { border-color: var(--line-strong); color: var(--text); }
+  .btn-secondary:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.03); }
+  .btn-sm { height: 34px; padding: 0 12px; }
+  :focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+
+  .hero { padding-block: 96px 72px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 20px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 50ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-note { margin-top: 18px; font-size: 13px; color: var(--dim); }
+
+  /* Product panel: a realistic-looking UI, built with HTML/CSS */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .panel-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1 var(--mono); color: var(--muted); }
+  .panel-body { display: grid; grid-template-columns: 150px 1fr; min-height: 320px; }
+  .panel-side { border-inline-end: 1px solid var(--line); padding: 12px; font-size: 13px; color: var(--muted); }
+  .panel-side div { padding: 6px 8px; border-radius: 6px; }
+  .panel-side .active { background: var(--surface-2); color: var(--text); }
+  .panel-main { padding: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: start; font-weight: 500; color: var(--dim); padding: 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  td:first-child { color: var(--text); font-family: var(--mono); font-size: 12px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .status.warn::before { background: #e0b04a; }
+
+  section { padding-block: 80px; border-top: 1px solid var(--line); }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; margin: 0 0 12px; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 18px; }
+
+  /* Feature rows: alternating text and code/UI */
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-block: 40px; }
+  .feature + .feature { border-top: 1px solid var(--line); }
+  .feature.flip .feature-text { order: 2; }
+  .feature h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .feature p { margin: 0 0 16px; color: var(--muted); }
+  .feature ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+  .feature li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  pre { margin: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.7; overflow-x: auto; color: #d5d8dd; }
+  .k { color: #8fb3ff; } .s { color: #9fd3b0; } .c { color: var(--dim); }
+
+  /* Integrations: simple text list with hairlines */
+  .integrations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+  .integrations div { padding: 22px 20px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); font-size: 15px; }
+  .integrations small { display: block; color: var(--dim); font-size: 13px; margin-top: 4px; }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .plan { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .plan + .plan { border-inline-start: 1px solid var(--line); }
+  .plan h3 { margin: 0; font-size: 16px; font-weight: 500; color: var(--muted); }
+  .price { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+  .price small { font-size: 14px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .plan ul { list-style: none; margin: 0 0 8px; padding: 0; color: var(--muted); font-size: 14px; }
+  .plan li { padding: 6px 0; border-top: 1px solid var(--line); }
+  .plan .btn { margin-top: auto; }
+
+
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; }
+  details { border-top: 1px solid var(--line); padding-block: 16px; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 500; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--dim); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--muted); max-width: 68ch; }
+  .cta-band { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding-block: 36px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: none; margin-inline-start: 18px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .wrap { padding-inline: 20px; }
+    nav a:not(.btn) { display: none; }
+    .hero { padding-block: 56px 48px; }
+    .hero-grid, .feature { grid-template-columns: 1fr; gap: 32px; }
+    .feature.flip .feature-text { order: 0; }
+    section { padding-block: 56px; }
+    .panel-body { grid-template-columns: 1fr; }
+    .panel-side { display: none; }
+    .integrations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plans { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; gap: 24px; }
+    .plan + .plan { border-inline-start: 0; border-top: 1px solid var(--line); }
+    table th:nth-child(3), table td:nth-child(3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10h8M10 6v8" stroke="currentColor" stroke-width="1.6"/></svg>
+      Relay
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#">Docs</a>
+      <a class="btn btn-primary btn-sm" href="#">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Queue and retry background jobs from one dashboard</h1>
+        <p class="lead">Relay runs your jobs, retries failures with backoff, and shows every attempt, so you can find and fix a stuck job in seconds.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">Start free</a>
+          <a class="btn btn-secondary" href="#">Read the docs</a>
+        </div>
+        <p class="hero-note">Free tier for side projects. No credit card required.</p>
+      </div>
+      <div class="panel" role="img" aria-label="Relay dashboard showing recent jobs and their status">
+        <div class="panel-bar"><span>relay / jobs</span><span>live</span></div>
+        <div class="panel-body">
+          <div class="panel-side">
+            <div class="active">All jobs</div><div>Failed</div><div>Scheduled</div><div>Queues</div><div>Workers</div>
+          </div>
+          <div class="panel-main">
+            <table>
+              <thead><tr><th>Job</th><th>Queue</th><th>Attempts</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>send_invoice_email</td><td>mail</td><td>1</td><td><span class="status">done</span></td></tr>
+                <tr><td>sync_inventory</td><td>sync</td><td>3</td><td><span class="status warn">retrying</span></td></tr>
+                <tr><td>resize_uploads</td><td>media</td><td>1</td><td><span class="status">done</span></td></tr>
+                <tr><td>export_report</td><td>reports</td><td>2</td><td><span class="status">done</span></td></tr>
+                <tr><td>refresh_search</td><td>search</td><td>1</td><td><span class="status">done</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built around how jobs fail</h2>
+        <p>Most of the work in background jobs is handling the ones that don't finish. Relay makes that part visible.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-text">
+          <h3>Retries you can see</h3>
+          <p>Every attempt is logged with its error, so you can tell a flaky network from a real bug.</p>
+          <ul><li>Exponential backoff with a cap you set</li><li>Full error output per attempt</li><li>Replay a failed job with one click</li></ul>
+        </div>
+        <pre><code><span class="c"># relay.yaml</span>
+retries:
+  <span class="k">max_attempts</span>: 5
+  <span class="k">backoff</span>: <span class="s">exponential</span>
+  <span class="k">max_delay</span>: <span class="s">10m</span>
+  <span class="k">on_failure</span>: <span class="s">dead_letter</span></code></pre>
+      </div>
+
+      <div class="feature flip">
+        <div class="feature-text">
+          <h3>Schedule from code</h3>
+          <p>Define recurring jobs next to the code that runs them. Changes ship with your deploy.</p>
+          <ul><li>Cron syntax with time zones</li><li>Pause a schedule without redeploying</li></ul>
+        </div>
+        <pre><code><span class="k">from</span> relay <span class="k">import</span> job, cron
+
+@job(schedule=cron(<span class="s">"0 3 * * *"</span>, tz=<span class="s">"UTC"</span>))
+<span class="k">def</span> nightly_export():
+    reports.export_daily()</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="integrations">
+    <div class="wrap">
+      <div class="section-head"><h2>Works with your stack</h2><p>Client libraries and webhooks for common setups.</p></div>
+      <div class="integrations">
+        <div>Python<small>SDK</small></div><div>Node.js<small>SDK</small></div><div>Go<small>SDK</small></div><div>Ruby<small>SDK</small></div>
+        <div>PostgreSQL<small>Queue backend</small></div><div>Redis<small>Queue backend</small></div><div>Webhooks<small>Events</small></div><div>OpenTelemetry<small>Traces</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head"><h2>Pricing</h2><p>Pay for jobs run. Upgrade when volume grows.</p></div>
+      <div class="plans">
+        <div class="plan"><h3>Hobby</h3><div class="price">$0</div><ul><li>100k jobs / month</li><li>7-day history</li><li>Community support</li></ul><a class="btn btn-secondary" href="#">Start free</a></div>
+        <div class="plan"><h3>Team</h3><div class="price">$29 <small>/ month</small></div><ul><li>2M jobs / month</li><li>30-day history</li><li>Email support</li></ul><a class="btn btn-primary" href="#">Start trial</a></div>
+        <div class="plan"><h3>Business</h3><div class="price">$149 <small>/ month</small></div><ul><li>Unlimited jobs</li><li>1-year history</li><li>SSO and audit log</li></ul><a class="btn btn-secondary" href="#">Contact sales</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="section-head"><h2>Questions</h2><p>What teams ask before moving their jobs to Relay.</p></div>
+      <div>
+        <details open><summary>Do I need to change how my jobs are written?</summary><p>No. Wrap an existing function with the job decorator, or point Relay at a command.</p></details>
+        <details><summary>Where is job history stored?</summary><p>In your own PostgreSQL or Redis for self-hosted setups, or in the hosted service on paid plans.</p></details>
+        <details><summary>What happens after the last retry?</summary><p>The job moves to a dead-letter queue with its full error output, and you can replay it later.</p></details>
+        <details><summary>Can I run it locally?</summary><p>Yes. The worker runs on your machine with the same configuration file you deploy.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cta-band">
+      <h2>Ship your first job in five minutes</h2>
+      <a class="btn btn-primary" href="#">Start free</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Relay</span><span><a href="#">Docs</a><a href="#pricing">Pricing</a><a href="#">Status</a></span></div>
+</footer>
+</body>
+</html>

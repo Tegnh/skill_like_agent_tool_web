@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to the Skill. Newest first.
+
+## Phase 4 — self-test fixes (2026-12-15)
+
+Changes made after building the three demo sites in `examples/` and reviewing their screenshots.
+
+### SKILL.md
+- Step 5 (Build): templates are starting points for tokens and base styles. The agent must adapt the hero visual, section order, and content so the result is not a near-identical copy of the template. Reason: the first drafts of the accounting and SaaS demos were the templates with little change.
+- Step 5 (Arabic): "one digit system" now lists where digits appear: prices, dates, step numbers, durations, and the footer year. Reason: the accounting draft mixed Arabic-Indic digits in steps and the CTA with Western digits in prices and the year.
+- Step 5 (Arabic): riyal format follows the page language ("ر.س" in Arabic, "SAR" in English) and switches with the language on bilingual sites. Reason: the English view of the bilingual demo showed "ر.س 99".
+- Step 5 (Arabic): new bilingual rules: keep both languages complete (currency, title, meta description); keep the language toggle from shrinking or wrapping; hide or shorten the header CTA on mobile. Reason: at 390px the bilingual header CTA wrapped and "English" was cut to "Eng".
+- Step 5 (Arabic): scope mobile table rules to their table with a class. Reason: a global rule hiding the second column removed the status column from another table.
+- Step 6 (Check): judge mobile from full-size crops or slices, not shrunken full-page images. Reason: a shrunken mobile screenshot looked like a desktop layout, and scaled slices made right-aligned Arabic headings look centered.
+- Step 6 checklist: added checks for currency language on bilingual sites, and for the toggle, complete languages, and the mobile header.
+
+### AGENTS.md
+- Added the same three rules in short form: one digit system and language-based riyal; templates are starting points; check mobile from full-size screenshots.
+
+### references/arabic-rtl.md
+- Section 7: bilingual currency rule with the markup fix using `data-lang` spans.
+- New section 7a: bilingual header on mobile.
+- RTL checklist: added a bilingual check.
+
+## Phase 3 — initial Skill (2026-12-15)
+- Added SKILL.md, AGENTS.md, README.md, LICENSE, references (design-philosophy, tokens, arabic-rtl, section-library, copywriting-ar-en), three templates, and scripts/screenshot.py.
+
+## Phase 2 — bans list (2026-12-15)
+- Added references/anti-patterns.md.
+
+## Phase 1 — research (2026-12-15)
+- Added site fingerprints and shared analysis.
