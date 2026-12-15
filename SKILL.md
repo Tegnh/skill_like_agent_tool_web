@@ -131,3 +131,5 @@ RTL and bilingual:
 6. Specific copy, no invented facts.
 7. Quiet motion.
 8. Arabic done properly: RTL, fonts, bidi, digits, riyal.
+## Interactive Background Motion (Optional)
+- When building modern interactive landing pages, dashboards, or technical showcases that benefit from tactile cursor feedback, read `references/interactive-grid-ripple.md` and embed the zero-dependency `<canvas>` grid ripple engine.
