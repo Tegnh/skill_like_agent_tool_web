@@ -1,7 +1,9 @@
 # Changelog
 
 All notable changes to the Skill. Newest first.
-
+## [Unreleased]
+### Added
+- Added 4-layer interactive kinetic animation suite (`references/kinetic-animations.md`): interactive grid ripple canvas, cosmic purple laser aurora with halftone dot matrix, physics-interpolated sticky scroll-stacking cards, and harmonic stepped wave footer.
 ## InSitu redesign showcase (2026-12-15)
 
 - Added `examples/insitu-redesign/`: a static redesign showcase of the public InSitu site, published on GitHub Pages at <https://tegnh.github.io/skill_like_agent_tool_web/>.
