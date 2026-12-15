@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline — Template: light editorial</title>
+<meta name="description" content="Light editorial template for company and service websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Light editorial direction.
+     Measured references: hairline dividers and small radii (chatwoot), moderate heading sizes (linear),
+     generous section padding (t3, myturnstone: 80px desktop). */
+  :root {
+    --bg: #fbfaf7;
+    --surface: #f3f1eb;
+    --ink: #17191c;
+    --muted: #565b61;
+    --line: #e2dfd6;
+    --accent: #1f4d3a;
+    --accent-ink: #ffffff;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --container: 1180px;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+  .wrap { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
+  .skip { position: absolute; inset-inline-start: -999px; }
+  .skip:focus { inset-inline-start: 16px; top: 16px; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 10; }
+
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+  .brand { font: 500 20px/1 var(--serif); text-decoration: none; letter-spacing: -0.01em; }
+  .nav { display: flex; gap: 28px; align-items: center; }
+  .nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  .nav a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px;
+         border-radius: var(--radius); font: 500 15px/1 var(--sans); text-decoration: none; border: 1px solid transparent;
+         transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: #173b2c; }
+  .btn-secondary { border-color: #c9c5ba; color: var(--ink); background: transparent; }
+  .btn-secondary:hover { border-color: var(--ink); }
+  .btn-small { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { padding-block: 104px 88px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+  h1 { font: 400 clamp(40px, 5.2vw, 68px)/1.06 var(--serif); letter-spacing: -0.02em; margin: 0 0 24px; max-width: 15ch; }
+  .lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-aside { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .hero-aside dl { margin: 0; display: grid; gap: 18px; }
+  .hero-aside dt { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .hero-aside dd { margin: 4px 0 0; font-size: 17px; }
+
+  /* Sections */
+  section { padding-block: 88px; border-top: 1px solid var(--line); }
+  .section-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; margin-bottom: 48px; }
+  h2 { font: 400 clamp(30px, 3.4vw, 42px)/1.15 var(--serif); letter-spacing: -0.015em; margin: 0; }
+  .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 18px; max-width: 56ch; }
+  h3 { font: 500 20px/1.35 var(--sans); margin: 0 0 8px; }
+
+  /* Services as a ruled list, not cards */
+  .services { display: grid; }
+  .service { display: grid; grid-template-columns: 80px minmax(0, 4fr) minmax(0, 7fr); gap: 32px; padding-block: 28px; border-top: 1px solid var(--line); }
+  .service:last-child { border-bottom: 1px solid var(--line); }
+  .service .num { font: 400 15px/1.6 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .service p { margin: 0; color: var(--muted); }
+
+  /* Approach: two columns */
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(s, decimal-leading-zero); color: var(--muted); font-size: 14px; padding-top: 4px; }
+  .steps strong { display: block; font-weight: 500; margin-bottom: 4px; }
+  .steps span { color: var(--muted); }
+  .note { background: var(--surface); padding: 36px; border-radius: var(--radius); align-self: start; }
+  .note blockquote { margin: 0 0 16px; font: 400 24px/1.4 var(--serif); }
+  .note cite { font-style: normal; color: var(--muted); font-size: 15px; }
+
+  /* FAQ */
+  details { border-top: 1px solid var(--line); padding-block: 18px; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 500; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 12px 0 0; color: var(--muted); max-width: 70ch; }
+
+  /* CTA */
+  .cta { background: var(--ink); color: #f6f4ee; border-top: 0; }
+  .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .cta h2 { max-width: 20ch; }
+  .cta .btn-primary { background: #f6f4ee; color: var(--ink); }
+  .cta .btn-primary:hover { background: #ffffff; }
+
+  footer { padding-block: 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer a { color: var(--muted); text-decoration: none; margin-inline-end: 20px; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .wrap { padding-inline: 20px; }
+    .nav a:not(.btn) { display: none; }
+    .hero { padding-block: 64px 56px; }
+    .hero-grid, .section-head, .split { grid-template-columns: 1fr; gap: 32px; }
+    section { padding-block: 56px; }
+    .service { grid-template-columns: 40px 1fr; gap: 12px 16px; }
+    .service p { grid-column: 2; }
+    .note { padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#">Northline</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-small" href="#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Operations consulting for growing logistics teams</h1>
+        <p class="lead">We map how orders move through your warehouse, find where time is lost, and leave your team with a plan they can run.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Book a call</a>
+          <a class="btn btn-secondary" href="#services">See services</a>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="At a glance">
+        <dl>
+          <div><dt>Engagement</dt><dd>Four to eight weeks on site and remote</dd></div>
+          <div><dt>Deliverable</dt><dd>Process map, priorities, and a 90-day plan</dd></div>
+          <div><dt>Who we work with</dt><dd>Distributors and fulfilment teams</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p>Each engagement starts with observation on the floor, not a slide deck.</p>
+      </div>
+      <div class="services">
+        <div class="service"><div class="num">01</div><h3>Process review</h3><p>We follow orders from intake to dispatch and record where work waits, repeats, or gets corrected.</p></div>
+        <div class="service"><div class="num">02</div><h3>Warehouse layout</h3><p>Picking routes, storage zones, and packing stations arranged around the orders you actually ship.</p></div>
+        <div class="service"><div class="num">03</div><h3>Systems setup</h3><p>Choosing and configuring inventory and order tools, and connecting them so data is entered once.</p></div>
+        <div class="service"><div class="num">04</div><h3>Team routines</h3><p>Daily huddles, shift handovers, and simple checks that keep the new process in place.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap split">
+      <div>
+        <h2>How an engagement runs</h2>
+        <ol class="steps">
+          <li><div><strong>Observe</strong><span>A week on site with the people who do the work.</span></div></li>
+          <li><div><strong>Map</strong><span>One process map that the team agrees is accurate.</span></div></li>
+          <li><div><strong>Prioritise</strong><span>Changes ranked by effort and effect on order time.</span></div></li>
+          <li><div><strong>Hand over</strong><span>A written plan and two follow-up visits.</span></div></li>
+        </ol>
+      </div>
+      <div class="note">
+        <blockquote>Replace this block with a real client quote, or remove it. Do not invent testimonials.</blockquote>
+        <cite>Placeholder for an attributed quote</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions</h2>
+        <p>Short answers to what clients ask before a first call.</p>
+      </div>
+      <details><summary>How long does a project take?</summary><p>Most engagements run four to eight weeks, depending on the number of sites.</p></details>
+      <details><summary>Do you work on site?</summary><p>Yes. Observation happens on site; analysis and planning can be remote.</p></details>
+      <details><summary>What do we receive at the end?</summary><p>A process map, a prioritised list of changes, and a 90-day plan with owners.</p></details>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Start with a 30-minute call about your operation</h2>
+      <a class="btn btn-primary" href="#">Book a call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Northline Consulting</span>
+    <span><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
