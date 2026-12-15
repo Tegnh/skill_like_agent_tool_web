@@ -133,3 +133,5 @@ RTL and bilingual:
 8. Arabic done properly: RTL, fonts, bidi, digits, riyal.
 ## Interactive Background Motion (Optional)
 - When building modern interactive landing pages, dashboards, or technical showcases that benefit from tactile cursor feedback, read `references/interactive-grid-ripple.md` and embed the zero-dependency `<canvas>` grid ripple engine.
+## Interactive Kinetic Animations (Optional)
+- When building modern interactive landing pages, product showcases, or dashboards that call for tactile motion, scroll choreography, or hero laser effects, read `references/kinetic-animations.md` and embed the zero-dependency 4-layer kinetic system (Interactive Grid Ripple `<canvas>`, Cosmic Purple Laser Aurora, Physics-Interpolated Sticky Scroll-Stacking Cards, and Harmonic Stepped Wave Footer).
