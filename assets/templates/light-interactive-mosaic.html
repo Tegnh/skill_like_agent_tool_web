@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Interactive Mosaic SaaS Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); overflow-x: clip; }
+    .container { max-width: 1160px; margin-inline: auto; padding-inline: 24px; position: relative; z-index: 2; }
+    .hero-mosaic { position: relative; padding: 72px 0 80px; overflow: hidden; }
+    #mosaic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: -0.035em;
+      max-width: 16ch; margin-bottom: 20px;
+    }
+    .sub { color: var(--muted); font-size: 1.15rem; max-width: 52ch; margin-bottom: 28px; }
+    .btn-primary {
+      display: inline-flex; padding: 13px 24px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 600; text-decoration: none;
+    }
+    .preview-shell { position: relative; margin-top: 52px; }
+    .stickers { position: absolute; top: -20px; right: 24px; display: flex; gap: 12px; z-index: 5; }
+    .sticker {
+      background: #fff; border: 1.5px solid var(--ink); border-radius: 12px;
+      padding: 8px 14px; font-size: 0.78rem; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+    }
+    .sticker:first-child { transform: rotate(-2.5deg); }
+    .sticker:last-child { transform: rotate(2deg); }
+    .frame {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      min-height: 320px; padding: 24px; box-shadow: 0 24px 60px -20px rgba(15,23,42,0.12);
+    }
+    @media (max-width: 768px) {
+      .stickers { position: static; margin-bottom: 12px; flex-wrap: wrap; }
+      .sticker { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-mosaic">
+    <canvas id="mosaic-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <h1>The modern workspace for your product team.</h1>
+      <p class="sub">Interactive pixel mosaic background on the right edge, crisp typography, floating proof stickers, and tabbed product preview.</p>
+      <a href="#preview" class="btn-primary">Get Started</a>
+
+      <div class="preview-shell" id="preview">
+        <div class="stickers">
+          <div class="sticker">OPEN SOURCE • MIT</div>
+          <div class="sticker">SELF-HOSTED READY</div>
+        </div>
+        <div class="frame">Tabbed Product Interface Container</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('mosaic-canvas');
+      const ctx = canvas.getContext('2d');
+      const SIZE = 24;
+      let w = 0, h = 0, dpr = 1, cols = 0, rows = 0, hoverGrid = new Float32Array(0);
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = r.width; h = r.height;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cols = Math.ceil(w / SIZE); rows = Math.ceil(h / SIZE);
+        hoverGrid = new Float32Array(cols * rows);
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      if (!reduced) {
+        window.addEventListener('pointermove', (e) => {
+          const r = canvas.getBoundingClientRect();
+          const c = Math.floor((e.clientX - r.left) / SIZE);
+          const row = Math.floor((e.clientY - r.top) / SIZE);
+          if (c >= 0 && c < cols && row >= 0 && row < rows) hoverGrid[row * cols + c] = 1;
+        }, { passive: true });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            const boost = hoverGrid[idx];
+            hoverGrid[idx] *= 0.92;
+            const edgeFactor = Math.max(0, (c / Math.max(1, cols) - 0.58) * 2.2);
+            const hash = ((c * 73 + r * 37) % 10) / 10;
+            const baseAlpha = edgeFactor > 0 && hash > 0.35 ? edgeFactor * 0.28 : 0.025;
+            const alpha = Math.min(0.55, baseAlpha + boost * 0.24);
+            ctx.fillStyle = `rgba(29, 78, 216, ${alpha.toFixed(3)})`;
+            ctx.fillRect(c * SIZE + 1, r * SIZE + 1, SIZE - 2, SIZE - 2);
+          }
+        }
+        if (!reduced) requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
