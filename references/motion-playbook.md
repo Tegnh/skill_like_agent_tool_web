@@ -53,3 +53,84 @@ function initReveal() {
   }, { threshold: 0.12 });
   els.forEach(el => io.observe(el));
 }
+.interactive-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.interactive-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color, rgba(59, 130, 246, 0.12)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.interactive-card:hover::after { opacity: 1; }
+
+function initCardPointerFX() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (reduced || !finePointer) return;
+
+  document.querySelectorAll('.interactive-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+      card.style.setProperty('--my', `${y.toFixed(1)}px`);
+      const rx = ((y / rect.height) - 0.5) * -5;
+      const ry = ((x / rect.width) - 0.5) * 5;
+      card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+function initFloatingParallax(selector = '[data-float]') {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const items = Array.from(document.querySelectorAll(selector));
+  if (!items.length || reduced) return;
+
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  if (finePointer) {
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth) - 0.5;
+      ty = (e.clientY / window.innerHeight) - 0.5;
+    }, { passive: true });
+  }
+
+  function tick(now) {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    items.forEach((el, idx) => {
+      const depth = Number(el.dataset.depth || 16);
+      const rot = Number(el.dataset.rotate || 0);
+      const bob = Math.sin(now * 0.0014 + idx * 1.4) * 6;
+      el.style.transform = `translate3d(${(cx * depth).toFixed(2)}px, ${(cy * depth + bob).toFixed(2)}px, 0) rotate(${rot}deg)`;
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+.tab-panel {
+  display: none;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.tab-panel.is-active {
+  display: block;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
