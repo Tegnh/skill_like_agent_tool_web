@@ -1,0 +1,1596 @@
+[
+  {
+    "target": "assets/templates/arabic-services-rtl.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 79 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 160,
+            "count": 13
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          14,
+          16,
+          17,
+          18,
+          20,
+          38,
+          56
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans arabic"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          8,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G14",
+        "rule": "lang=\"ar\" has dir=\"rtl\"; Latin runs wrapped in <bdi dir=\"ltr\">",
+        "value": {
+          "dir": "rtl",
+          "bareLatinRuns": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "clip",
+          "html": "visible"
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  },
+  {
+    "target": "assets/templates/dark-aurora-rtl.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 19 checked (1 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 280,
+            "count": 5
+          },
+          {
+            "hueDeg": 200,
+            "count": 17
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          13,
+          14,
+          15,
+          17,
+          18,
+          19,
+          68,
+          74
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans arabic",
+          "plus jakarta sans"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          16
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 1,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 1,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 1,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G14",
+        "rule": "lang=\"ar\" has dir=\"rtl\"; Latin runs wrapped in <bdi dir=\"ltr\">",
+        "value": {
+          "dir": "rtl",
+          "bareLatinRuns": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "clip",
+          "html": "visible"
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 550
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated by (hover: hover) and (pointer: fine)",
+        "value": true,
+        "status": "PASS"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": true,
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "target": "assets/templates/dark-product.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 114 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 240,
+            "count": 14
+          },
+          {
+            "hueDeg": 120,
+            "count": 10
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          13,
+          14,
+          16,
+          18,
+          24,
+          36,
+          40,
+          60
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "inter",
+          "jetbrains mono"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G14",
+        "rule": "RTL checks",
+        "value": "page is not lang=ar",
+        "status": "SKIP"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "clip",
+          "html": "visible"
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  },
+  {
+    "target": "assets/templates/light-editorial.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 55 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          13,
+          14,
+          17,
+          18,
+          20,
+          24,
+          42,
+          68
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans",
+          "source serif 4"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          6
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G14",
+        "rule": "RTL checks",
+        "value": "page is not lang=ar",
+        "status": "SKIP"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "clip",
+          "html": "visible"
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  },
+  {
+    "target": "assets/templates/light-interactive-mosaic.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 6 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 240,
+            "count": 16
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          12,
+          16,
+          18,
+          70
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "plus jakarta sans",
+          "inter"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          10,
+          12,
+          18
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 1,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 1,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G14",
+        "rule": "RTL checks",
+        "value": "page is not lang=ar",
+        "status": "SKIP"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "clip",
+          "html": "visible"
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": false,
+          "inScript": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated by (hover: hover) and (pointer: fine)",
+        "value": true,
+        "status": "PASS"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": true,
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "target": "examples/accounting-arabic-rtl/index.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 86 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 160,
+            "count": 13
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          38,
+          56
+        ],
+        "status": "FAIL"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans arabic"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          8,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 1,
+          "samples": [
+            "سمكتب سِجل"
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G14",
+        "rule": "lang=\"ar\" has dir=\"rtl\"; Latin runs wrapped in <bdi dir=\"ltr\">",
+        "value": {
+          "dir": "rtl",
+          "bareLatinRuns": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "visible",
+          "html": "visible"
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  },
+  {
+    "target": "examples/insitu-redesign/index.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 125 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 200,
+            "count": 228
+          },
+          {
+            "hueDeg": 160,
+            "count": 24
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          38,
+          56
+        ],
+        "status": "FAIL"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans arabic",
+          "ibm plex mono"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          8,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 3,
+        "status": "WARN"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 1,
+          "samples": [
+            "insitu"
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G14",
+        "rule": "lang=\"ar\" has dir=\"rtl\"; Latin runs wrapped in <bdi dir=\"ltr\">",
+        "value": {
+          "dir": "rtl",
+          "bareLatinRuns": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "visible",
+          "html": "visible"
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": false,
+          "inScript": false
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      },
+      {
+        "id": "G17b",
+        "rule": "external stylesheets unreadable by CSSOM",
+        "value": 1,
+        "status": "WARN"
+      }
+    ]
+  },
+  {
+    "target": "examples/saas-english/index.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "15 failing of 124 checked (0 on images/gradients skipped)",
+        "status": "FAIL"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 240,
+            "count": 14
+          },
+          {
+            "hueDeg": 120,
+            "count": 10
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          24,
+          36,
+          40,
+          60
+        ],
+        "status": "FAIL"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "inter",
+          "jetbrains mono"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 2,
+          "samples": [
+            "Relay",
+            "Start free"
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G14",
+        "rule": "RTL checks",
+        "value": "page is not lang=ar",
+        "status": "SKIP"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "visible",
+          "html": "visible"
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  },
+  {
+    "target": "examples/startup-bilingual/index.html",
+    "errors": [],
+    "rows": [
+      {
+        "id": "G1",
+        "rule": "console errors = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G2",
+        "rule": "no horizontal overflow at 1440 and 390",
+        "value": {
+          "1440": false,
+          "390": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G3",
+        "rule": "text contrast >= 4.5:1 (>= 3.0:1 large)",
+        "value": "0 failing of 114 checked (0 on images/gradients skipped)",
+        "status": "PASS"
+      },
+      {
+        "id": "G4",
+        "rule": "chromatic hue families <= 2",
+        "value": [
+          {
+            "hueDeg": 240,
+            "count": 345
+          },
+          {
+            "hueDeg": 160,
+            "count": 8
+          },
+          {
+            "hueDeg": 40,
+            "count": 4
+          }
+        ],
+        "status": "FAIL"
+      },
+      {
+        "id": "G5",
+        "rule": "distinct font sizes <= 8",
+        "value": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          23,
+          34,
+          38,
+          56
+        ],
+        "status": "FAIL"
+      },
+      {
+        "id": "G6",
+        "rule": "font families <= 3",
+        "value": [
+          "ibm plex sans arabic",
+          "ibm plex sans"
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G7",
+        "rule": "distinct corner radii <= 4 (pills excluded)",
+        "value": [
+          7,
+          8,
+          10,
+          12
+        ],
+        "status": "PASS"
+      },
+      {
+        "id": "G8",
+        "rule": "emoji characters = 0",
+        "value": 0,
+        "status": "PASS"
+      },
+      {
+        "id": "G9",
+        "rule": "gradient text <= 1, inside <h1>",
+        "value": {
+          "count": 0,
+          "insideH1": true
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G10",
+        "rule": "colored glow (blur >= 24px) = 0, css blur >= 40px = 0",
+        "value": {
+          "glow": 0,
+          "cssBlur": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G11",
+        "rule": "canvas <= 2 and all pointer-events:none",
+        "value": {
+          "canvas": 0,
+          "pointerBlocking": 0
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G12",
+        "rule": "buttons in first viewport <= 2 (heuristic)",
+        "value": 2,
+        "status": "PASS"
+      },
+      {
+        "id": "G13",
+        "rule": "mobile touch targets >= 40px tall",
+        "value": {
+          "count": 3,
+          "samples": [
+            "سندSanad",
+            "العربية",
+            "English"
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G14",
+        "rule": "lang=\"ar\" has dir=\"rtl\"; Latin runs wrapped in <bdi dir=\"ltr\">",
+        "value": {
+          "dir": "rtl",
+          "bareLatinRuns": 0,
+          "samples": []
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G15",
+        "rule": "body overflow-x is clip (not hidden/scroll/auto); html not hidden",
+        "value": {
+          "body": "visible",
+          "html": "visible"
+        },
+        "status": "FAIL"
+      },
+      {
+        "id": "G16",
+        "rule": "transitions only on state properties, each <= 600ms",
+        "value": {
+          "disallowed": [],
+          "maxMs": 160
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G17",
+        "rule": "@keyframes animate only transform/opacity",
+        "value": "ok",
+        "status": "PASS"
+      },
+      {
+        "id": "G18",
+        "rule": "prefers-reduced-motion: reduce is handled when any motion exists",
+        "value": {
+          "cssRule": true,
+          "inScript": false
+        },
+        "status": "PASS"
+      },
+      {
+        "id": "G19",
+        "rule": "pointer-tracking JS gated",
+        "value": "no pointer listeners",
+        "status": "SKIP"
+      },
+      {
+        "id": "G20",
+        "rule": "canvas devicePixelRatio capped at 2",
+        "value": "no canvas script",
+        "status": "SKIP"
+      }
+    ]
+  }
+]

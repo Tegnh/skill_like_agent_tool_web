@@ -23,7 +23,7 @@ General rules:
 **Layouts:**
 - Centered text with product visual below (t3, openbot, chatwoot; observed visually).
 - Text on one side, visual or facts panel on the other (linear, resend left-aligned; salla split; observed visually).
-**Avoid:** giant text without a clear message, gradient text, abstract 3D blobs, three or more buttons, a row of badges.
+**Avoid:** giant text without a clear message, gradient text beyond one phrase in the `<h1>`, abstract 3D blobs, three or more buttons, a row of badges.
 
 ## 3. Product section
 **Build:** show the product doing its job: a dashboard, a workflow, a code sample, or a before/after of a document.

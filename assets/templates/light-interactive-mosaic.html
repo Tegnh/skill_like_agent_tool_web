@@ -71,6 +71,7 @@
   <script>
     (() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const canvas = document.getElementById('mosaic-canvas');
       const ctx = canvas.getContext('2d');
       const SIZE = 24;
@@ -88,7 +89,7 @@
       window.addEventListener('resize', resize, { passive: true });
       resize();
 
-      if (!reduced) {
+      if (!reduced && finePointer) {
         window.addEventListener('pointermove', (e) => {
           const r = canvas.getBoundingClientRect();
           const c = Math.floor((e.clientX - r.left) / SIZE);
