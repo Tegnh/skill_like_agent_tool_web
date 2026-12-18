@@ -2,7 +2,17 @@
 
 All notable changes to the Skill. Newest first.
 ## [Unreleased]
+### Fixed (skill consistency and measurability)
+- README, SKILL.md and AGENTS.md now agree: skill name `web-design-artisan`, 5 steps, 5 templates, 11 fingerprints (`raycast.com` was missing from SKILL.md), install paths. `scripts/check_consistency.py` fails when they drift again.
+- `SKILL.md` description rewritten as "Use when..." with Arabic and English trigger keywords and explicit non-uses.
+- Each step in `SKILL.md` now names the files to read and when; `kinetic-animations.md`, `interactive-grid-ripple.md`, `tokens.md`, `section-library.md` and `shared-analysis.md` were previously orphaned.
+- Subjective criteria ("high-craft", "optical depth", "AI-slop") replaced by `references/quality-gates.md`: 20 automated gates (`scripts/audit.py`) and 8 manual checks, with definitions.
+- Motion tiers made deterministic in `references/motion-playbook.md`: a decision list, per-tier budget tables, parallax defined (Tier 3A only; scroll-linked banned), kinetic layers mapped to tiers. The playbook's unclosed code fence and the non-animating `display: none` tab swap were fixed.
+- `design-philosophy.md`, `section-library.md`, `tokens.md` reconciled with the controlled-craft rules in `anti-patterns.md`.
+- Templates fixed after the audit: nav-button contrast (1.41:1) in `light-editorial`, `--dim` contrast in `dark-product`, font-size ladders, touch targets, `overflow-x: clip`, fine-pointer gating in `light-interactive-mosaic`.
 ### Added
+- `scripts/audit.py`, `scripts/check_consistency.py`, `evals/` (trigger prompts, A/B protocol), `docs/evidence.md`.
+### Added (earlier, unreleased)
 - Added 4-layer interactive kinetic animation suite (`references/kinetic-animations.md`): interactive grid ripple canvas, cosmic purple laser aurora with halftone dot matrix, physics-interpolated sticky scroll-stacking cards, and harmonic stepped wave footer.
 ## InSitu redesign showcase (2026-12-15)
 

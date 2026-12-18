@@ -1,6 +1,6 @@
 # Tokens: colors, type, spacing for each visual direction
 
-These tokens are starting points for the three directions in `assets/templates/`. They are grounded in the values measured on the reference sites (see `site-fingerprints/` and `shared-analysis.md`). You can adapt them to a brand, but keep the relationships: neutral base, one accent, a short type ladder, consistent radii.
+These tokens are starting points for the directions in `assets/templates/` (sections 1–3 cover `light-editorial`, `dark-product`, `arabic-services-rtl`; `light-interactive-mosaic` reuses the light tokens with a blue accent and `dark-aurora-rtl` the dark tokens with a violet focal canvas). They are grounded in the values measured on the reference sites (see `site-fingerprints/` and `shared-analysis.md`). You can adapt them to a brand, but keep the relationships: neutral base, one accent, a short type ladder, consistent radii.
 
 Rules for all directions:
 - One accent color. Use it for the primary action, links, and at most a few small details.

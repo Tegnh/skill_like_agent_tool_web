@@ -24,8 +24,8 @@ This file summarizes the principles. The full bans list with reasons and alterna
 6. **Specific copy.**
    Say what it is, for whom, and what changes. No hype phrases. No invented proof.
 
-7. **Quiet motion.**
-   Small entrance transitions at most. Respect `prefers-reduced-motion`. No animated backgrounds behind text.
+7. **Budgeted motion.**
+   Motion is chosen as one tier with hard limits (`motion-playbook.md` §1–2). Tier 1 is entrance transitions only. Higher tiers add pointer effects or one focal canvas, never an animated background behind body text. Respect `prefers-reduced-motion`.
 
 8. **Arabic done properly.**
    `dir="rtl"`, Arabic-capable fonts, logical CSS properties, isolated Latin runs, consistent digits and riyal formatting. See [`arabic-rtl.md`](arabic-rtl.md).
@@ -40,11 +40,11 @@ Summary of the bans (details and alternatives in `anti-patterns.md`):
 - Colored pills and badges everywhere.
 - Huge colored stat numbers without real meaning.
 - Heavy filter panels in boxes.
-- Purple-to-blue gradients, glow, glassmorphism, animated backgrounds.
+- Purple-to-blue gradient fills, glow on cards and buttons, glassmorphism, animated backgrounds behind text. Allowed exception: one focal `<canvas>` light source in the hero (Tier 3B) and one gradient phrase inside `<h1>`; see `anti-patterns.md`.
 - Big dense text without hierarchy.
 - Bidi errors when mixing Arabic and English.
 - Empty marketing phrases.
-- Plus observed habits: gradient text, multi-colored headline words, negative letter-spacing on Arabic, overlays covering content, placeholder content, inconsistent radii.
+- Plus observed habits: gradient text on more than one phrase or outside `<h1>`, multi-colored headline words, negative letter-spacing on Arabic, overlays covering content, placeholder content, inconsistent radii.
 
 ## Professional checklist
 - [ ] Can a visitor tell in 5 seconds what this is and who it is for?
